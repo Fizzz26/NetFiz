@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://bg02khcysugj8"]
+
+[ext_resource type="Texture2D" uid="uid://g21gw8hk61sb" path="res://texturas/rocky_terrain_4k.blend/textures/rocky_terrain_diff_4k.jpg" id="1_yh8r4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t7tip"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t7tip"]
+albedo_texture = ExtResource("1_yh8r4")
+metallic_specular = 0.19
+roughness = 0.0
+roughness_texture_channel = 1
+uv1_scale = Vector3(4, 4, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wnojy"]
+material = SubResource("StandardMaterial3D_t7tip")
+
+[node name="Ground" type="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0149012, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(20, 0, 0, 0, 0.1, 0, 0, 0, 20, 0, 0, 0)
+shape = SubResource("BoxShape3D_t7tip")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.15256e-07, 4.76837e-07, 0)
+mesh = SubResource("PlaneMesh_wnojy")
